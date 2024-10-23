@@ -53,8 +53,8 @@ public class PsgAesKeySDM15 implements IStructure, PsgCertificateCommon {
     private byte keyWrappingType = 0x00;
     private byte[] reservedSecond = new byte[0];
     private byte[] userInputIV = new byte[0];
-    private byte[] userAesRootKey = new byte[0];
-    private byte[] reservedThird = new byte[0];
+    private byte[] macTag = new byte[0];
+    private byte[] macData = new byte[0];
     private byte[] certSigningKeyChain = new byte[0];
 
     private FIPSMode mode;
@@ -64,7 +64,7 @@ public class PsgAesKeySDM15 implements IStructure, PsgCertificateCommon {
     public byte[] array() {
         final int capacity = magic.length + certDataLength.length + certVersion.length + certType.length
             + userAesCertMagic.length + reservedWithFlags.length + (2 * Byte.BYTES) + reservedSecond.length
-            + userInputIV.length + userAesRootKey.length + reservedThird.length + certSigningKeyChain.length;
+            + userInputIV.length + macTag.length + macData.length + certSigningKeyChain.length;
 
         return ByteBuffer.allocate(
                 capacity)
@@ -78,8 +78,8 @@ public class PsgAesKeySDM15 implements IStructure, PsgCertificateCommon {
             .put(keyWrappingType)
             .put(reservedSecond)
             .put(userInputIV)
-            .put(userAesRootKey)
-            .put(reservedThird)
+            .put(macTag)
+            .put(macData)
             .put(certSigningKeyChain)
             .array();
     }

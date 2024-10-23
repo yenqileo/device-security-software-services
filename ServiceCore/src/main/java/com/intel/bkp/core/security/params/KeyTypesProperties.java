@@ -33,6 +33,7 @@
 package com.intel.bkp.core.security.params;
 
 import com.intel.bkp.core.security.params.crypto.AesProperties;
+import com.intel.bkp.core.security.params.crypto.AesCtrProperties;
 import com.intel.bkp.core.security.params.crypto.EcProperties;
 import com.intel.bkp.core.security.params.crypto.RsaProperties;
 import jakarta.validation.Valid;
@@ -53,6 +54,10 @@ public class KeyTypesProperties {
     @Valid
     @NotNull
     private AesProperties aes;
+
+    @Valid
+    @NotNull
+    private AesCtrProperties aesCtr;
 
     @Valid
     @NotNull

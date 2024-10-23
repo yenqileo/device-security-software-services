@@ -47,7 +47,7 @@ import java.util.stream.Stream;
 @AllArgsConstructor
 public enum PsgAesKeyType {
     SDM_1_2(0, true, PsgAesKeyBuilderSDM12::new),
-    SDM_1_5(1, false, PsgAesKeyBuilderSDM15::new);
+    SDM_1_5(2, false, PsgAesKeyBuilderSDM15::new);
 
     @Getter
     private final int version;
