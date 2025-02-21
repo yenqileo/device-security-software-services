@@ -43,7 +43,7 @@ class TcpServer
     public:
         void run(
             uint32_t portNumber,
-            void (*onMessage)(
+            bool (*onMessage)(
                 std::vector<uint8_t>&, std::vector<uint8_t>&));
         void closeSockets();
 
@@ -52,7 +52,7 @@ class TcpServer
         void dropUnusedConnections();
         void handleEventIfAny(
             pollfd &socket,
-            void (*onMessage)(
+            bool (*onMessage)(
                 std::vector<uint8_t>&, std::vector<uint8_t>&));
         void acceptConnection();
         void closeConnectionAndEnableForReuse(pollfd &socket);
