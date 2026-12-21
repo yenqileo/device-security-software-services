@@ -1,7 +1,7 @@
 
 # BKPS dependency list
 ## Dependency License Report
-_2026-12-18 06:49:28 UTC_
+_2026-12-21 05:51:29 UTC_
 ## Apache 2
 
 **1** **Group:** `com.opencsv` **Name:** `opencsv` **Version:** `5.11.2` 

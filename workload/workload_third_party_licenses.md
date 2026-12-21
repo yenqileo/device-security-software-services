@@ -1,7 +1,7 @@
 
 # WORKLOAD dependency list
 ## Dependency License Report
-_2026-12-18 06:50:10 UTC_
+_2026-12-21 05:51:55 UTC_
 ## Apache License 2.0
 
 **1** **Group:** `io.swagger.core.v3` **Name:** `swagger-annotations` **Version:** `2.2.53` 

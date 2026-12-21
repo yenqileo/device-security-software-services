@@ -58,6 +58,12 @@ ext['commons-lang3.version'] = "${libs.versions.apache.commons.lang.get()}"
 // Override the httpcore5 version managed by the Spring Boot BOM so it matches the one required by
 // apache-httpclient5 (older httpcore5 is missing org.apache.hc.core5.io.IOFunction).
 ext['httpcore5.version'] = "${libs.versions.apache.httpcore5.get()}"
+// Override the Jackson BOM versions managed by Spring Boot so they match the declared jackson-tools / jackson
+// versions. Otherwise the BOM downgrades jackson-annotations to 2.21, which lacks
+// com.fasterxml.jackson.annotation.JsonApplyView required by jackson-databind 3.2+ (NoClassDefFoundError when
+// serializing beans such as ApplicationError).
+ext['jackson-2-bom.version'] = "${libs.versions.jackson.asProvider().get()}"
+ext['jackson-bom.version'] = "${libs.versions.jackson.tools.get()}"
 
 dependencyManagement {
     imports {
